@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Work from './components/Work'
+import PhotoStrip from './components/PhotoStrip'
 import Journey from './components/Journey'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -48,6 +49,7 @@ export default function App() {
         <About />
         <Skills />
         <Work />
+        <PhotoStrip />
         <Journey />
         <Contact />
       </main>

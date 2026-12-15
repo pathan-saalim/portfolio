@@ -23,6 +23,24 @@ export const profile = {
   strengths: ['Quick Learner', 'Problem Solving', 'Willingness to Learn', 'Teamwork', 'Adaptability'],
 }
 
+/**
+ * Extra photos for the "Beyond the code" strip.
+ * Drop files into /public with these exact names and they appear automatically.
+ * The section hides itself while the files are missing.
+ */
+export const photos = [
+  {
+    src: '/photo-2.jpg',
+    alt: 'Saalem Pathan — second photo',
+    caption: 'Saalem Pathan',
+  },
+  {
+    src: '/photo-3.jpg',
+    alt: 'Saalem Pathan — third photo',
+    caption: 'Always building',
+  },
+]
+
 export const stats = [
   { value: '7.75', label: 'BCA CGPA', hint: 'Sanjeevanee Mahavidyalaya' },
   { value: '2026', label: 'Graduating Batch', hint: 'Bachelor of Computer Applications' },
