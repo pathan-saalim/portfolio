@@ -1829,7 +1829,7 @@ a.meta-link:hover {
 }
 
 .photo-strip--1 .photo-slot {
-  width: min(380px, 86vw);
+  width: min(400px, 88vw);
 }
 
 .photo-strip--2 .photo-slot:nth-child(2) {
@@ -1878,10 +1878,6 @@ a.meta-link:hover {
   border-radius: 12px;
   overflow: hidden;
   background: #0b0c1c;
-}
-
-.photo-strip--1 .photo-frame {
-  aspect-ratio: 4 / 4.2;
 }
 
 .photo-frame img {

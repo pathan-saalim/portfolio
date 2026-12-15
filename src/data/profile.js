@@ -31,7 +31,7 @@ export const profile = {
 export const photos = [
   {
     src: '/photo-2.jpg',
-    alt: 'Saalem Pathan — second photo',
+    alt: 'Saalem Pathan standing in a black shirt and light trousers',
     caption: 'Saalem Pathan',
   },
   {

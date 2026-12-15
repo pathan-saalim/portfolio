@@ -42,9 +42,9 @@ export default function PhotoStrip() {
     <section id="photos" className="section photos">
       <div className="container">
         <SectionHeading
-          eyebrow="Beyond the code"
-          title="A few"
-          highlight="moments."
+          eyebrow="Off screen"
+          title="Life, beyond"
+          highlight="the code."
           description="Because a portfolio is a person, not just a stack of technologies."
           align="center"
         />
