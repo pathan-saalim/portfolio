@@ -1,3 +1,6 @@
+import heroPortrait from '../assets/hero-portrait.jpg'
+import standingPortrait from '../assets/portrait-standing.jpg'
+
 export const profile = {
   fullName: 'Pathan Saalem Ibrahim',
   displayName: 'Saalem Pathan',
@@ -14,6 +17,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/saalem-pathan-186542420/',
   linkedinLabel: 'linkedin.com/in/saalem-pathan',
   resume: '/resume.pdf',
+  photo: heroPortrait,
   available: 'Open to entry-level roles',
   objective:
     'Motivated and enthusiastic BCA graduate with hands-on knowledge of Python Full Stack Development, looking for an entry-level opportunity in the IT industry where I can apply my programming and web development skills to real-world projects — and keep learning fast.',
@@ -24,20 +28,15 @@ export const profile = {
 }
 
 /**
- * Extra photos for the "Beyond the code" strip.
- * Drop files into /public with these exact names and they appear automatically.
- * The section hides itself while the files are missing.
+ * Photos for the "Life, beyond the code." strip.
+ * Images live in src/assets, so Vite fingerprints them and the browser
+ * can never serve a stale / broken copy. Add another entry for more photos.
  */
 export const photos = [
   {
-    src: '/photo-2.jpg',
+    src: standingPortrait,
     alt: 'Saalem Pathan standing in a black shirt and light trousers',
     caption: 'Saalem Pathan',
-  },
-  {
-    src: '/photo-3.jpg',
-    alt: 'Saalem Pathan — third photo',
-    caption: 'Always building',
   },
 ]
 

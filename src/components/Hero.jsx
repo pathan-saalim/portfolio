@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown, Download, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import HeroCanvas from './HeroCanvas'
@@ -42,6 +42,8 @@ function useTypewriter(words, { type = 62, erase = 34, hold = 1500 } = {}) {
 
 function ProfileCard() {
   const [photoOk, setPhotoOk] = useState(true)
+  const retried = useRef(false)
+  const [src, setSrc] = useState(profile.photo)
 
   return (
     <motion.div
@@ -59,10 +61,21 @@ function ProfileCard() {
         <div className="profile-frame">
           {photoOk ? (
             <img
-              src="/profile-photo.jpg"
+              src={src}
               alt={`${profile.fullName} — ${profile.role}`}
               className="profile-photo"
-              onError={() => setPhotoOk(false)}
+              width="840"
+              height="1050"
+              fetchPriority="high"
+              onError={() => {
+                // one retry with a cache-buster, then fall back to the monogram
+                if (!retried.current) {
+                  retried.current = true
+                  setSrc(`${profile.photo}?retry=${Date.now()}`)
+                } else {
+                  setPhotoOk(false)
+                }
+              }}
             />
           ) : (
             <div className="profile-monogram" role="img" aria-label={`${profile.fullName} monogram`}>

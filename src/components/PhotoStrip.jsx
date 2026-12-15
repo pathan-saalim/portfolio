@@ -13,21 +13,34 @@ function useExistingPhotos(items) {
 
   useEffect(() => {
     let cancelled = false
-    Promise.all(
-      items.map(
-        (item) =>
-          new Promise((resolve) => {
-            const img = new Image()
-            img.onload = () => resolve(item)
-            img.onerror = () => resolve(null)
-            img.src = item.src
-          })
-      )
-    ).then((list) => {
-      if (!cancelled) setFound(list.filter(Boolean))
-    })
+    let timer
+
+    const check = (attempt = 0) => {
+      Promise.all(
+        items.map(
+          (item) =>
+            new Promise((resolve) => {
+              const img = new Image()
+              img.onload = () => resolve(item)
+              img.onerror = () => resolve(null)
+              img.src = attempt ? `${item.src}?retry=${attempt}` : item.src
+            })
+        )
+      ).then((list) => {
+        if (cancelled) return
+        const ready = list.filter(Boolean)
+        setFound(ready)
+        // if something didn't load, try once more before giving up
+        if (ready.length < items.length && attempt < 1) {
+          timer = setTimeout(() => check(attempt + 1), 1200)
+        }
+      })
+    }
+
+    check()
     return () => {
       cancelled = true
+      clearTimeout(timer)
     }
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 

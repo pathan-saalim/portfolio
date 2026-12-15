@@ -18,31 +18,21 @@ npm run preview  # preview the production build
 
 ---
 
-## 📸 Adding your photos
+## 📸 Photos
 
-### 1. Hero portrait (the big card)
+Both photos are **imported as build assets** (not served from `public/`), so Vite
+fingerprints them — a stale or half-broken cached image can never appear.
 
-Drop your photo into the `public/` folder and name it exactly:
+| File | Where it shows | Framing |
+| --- | --- | --- |
+| `src/assets/hero-portrait.jpg` | The glass card in the hero | 4:5, 840 × 1050 |
+| `src/assets/portrait-standing.jpg` | “Life, beyond the code.” polaroid strip | 4:4.7, 760 × 893 |
 
-```
-public/profile-photo.jpg
-```
+They are wired up in `src/data/profile.js` (`profile.photo` and `photos`).
+To swap a photo, replace the file and keep roughly the same crop — no code change needed.
+To add a **third** photo, add another object to the `photos` array in `src/data/profile.js`.
 
-That's it — the site detects it automatically. Until then it shows a gradient **“SP” monogram** placeholder.
-
-Tips for the best result:
-
-- **Portrait orientation**, roughly **4:5** (e.g. 1200 × 1500 px).
-- Head-and-shoulders framing; face in the upper third (the card crops from the top).
-- Good lighting, plain/simple background. Keep the file under ~400 KB.
-
-`.png` also works — just update the filename in `src/components/Hero.jsx`
-(`<img src="/profile-photo.jpg" …>`).
-
-### 2. More photos (optional gallery)
-
-You can also add project screenshots or extra photos to `public/`, e.g.
-`public/gallery-1.jpg`, and I can wire up a gallery section for them.
+The hero card falls back to a gradient “SP” monogram if the image is ever missing.
 
 ---
 
@@ -62,9 +52,11 @@ Replace that file to update the download.
 ```
 index.html                  fonts, SEO meta, JSON-LD Person schema
 public/
-  profile-photo.jpg         ← add your photo here
   resume.pdf                résumé download
   favicon.svg
+src/assets/
+  hero-portrait.jpg         hero card portrait
+  portrait-standing.jpg     moments strip photo
 src/
   App.jsx                   page composition, cursor glow
   styles.css                the whole design system
